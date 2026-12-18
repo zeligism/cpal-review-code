@@ -16,7 +16,7 @@ for learning_rate in "${ADAMW_LR_LIST[@]}"; do
   METHODS=rplora_adamw \
   SEEDS="$SEED" \
   RPLORA_ADAMW_LR="$learning_rate" \
-    bash scripts/run_rebuttal_baselines_mnli.sh "${EXTRA_ARGS[@]}"
+    bash scripts/run_baselines_mnli.sh "${EXTRA_ARGS[@]}"
 done
 
 for learning_rate in "${SGD_LR_LIST[@]}"; do
@@ -25,5 +25,5 @@ for learning_rate in "${SGD_LR_LIST[@]}"; do
   SEEDS="$SEED" \
   RPLORA_SGD_LR="$learning_rate" \
   RPLORA_SGD_MOMENTUM="${RPLORA_SGD_MOMENTUM:-0.9}" \
-    bash scripts/run_rebuttal_baselines_mnli.sh "${EXTRA_ARGS[@]}"
+    bash scripts/run_baselines_mnli.sh "${EXTRA_ARGS[@]}"
 done

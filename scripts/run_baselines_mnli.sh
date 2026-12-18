@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-EXPERIMENT="${EXPERIMENT:-rebuttal_baselines_mnli}"
+EXPERIMENT="${EXPERIMENT:-baselines_mnli}"
 MODEL_NAME="${MODEL_NAME:-roberta-base}"
 RANK="${RANK:-8}"
 EPOCHS="${EPOCHS:-}"

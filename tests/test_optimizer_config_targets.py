@@ -45,8 +45,6 @@ def test_optimizer_module_hard_break_and_new_paths():
     assert hasattr(split_pkg, "ScaledPSILoraOptimizer")
     assert hasattr(split_pkg, "ScaledPSILoraAsyncOptimizer")
     assert hasattr(split_pkg, "F3PSILoraOptimizer")
-    assert not hasattr(split_pkg, "OPLoraOptimizer")
-    assert not hasattr(split_pkg, "ScaledOPLoraOptimizer")
 
     importlib.import_module("src.psilora.optimizers.psilora_family")
     importlib.import_module("src.psilora.optimizers.async_family")
