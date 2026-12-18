@@ -1,0 +1,14 @@
+name: f3_psilora
+optimizer:
+  _target_: src.psilora.optimizers.f3.F3PSILoraOptimizer
+  _partial_: True
+  lr: ${lr}
+  prox_reg: ${psilora_prox_reg}
+  update_prox_reg: ${psilora_update_prox_reg}
+  momentum_prox_reg: ${psilora_momentum_prox_reg}
+  min_momentum_prox_reg: ${psilora_min_momentum_prox_reg}
+  min_update_prox_reg: ${psilora_min_update_prox_reg}
+  betas: ${psilora_betas}
+  loss_reduction: ${oc.select:task.loss_fn.reduction,mean}
+  scale_prox_reg_with_lr: ${psilora_scale_prox_reg_with_lr}
+  no_lora_autograd_grads: ${psilora_async_no_lora_autograd_grads}

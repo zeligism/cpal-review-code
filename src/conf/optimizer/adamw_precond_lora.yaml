@@ -1,0 +1,8 @@
+name: adamw_precond_lora
+optimizer:
+  _target_: src.psilora.optimizers.preconditioned.AdamWWithPreconditionedLora
+  _partial_: True
+  prox_reg: ${psilora_update_prox_reg}
+  lr: ${lr}
+  betas: ${adamw_betas}
+  weight_decay: ${adamw_weight_decay}

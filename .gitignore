@@ -1,0 +1,8 @@
+output*/
+plots*/
+*.pyc
+.DS_Store
+_stashed/
+.codex
+logs/
+*.tar.gz

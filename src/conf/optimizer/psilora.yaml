@@ -1,0 +1,13 @@
+name: psilora
+
+optimizer:
+  _target_: src.psilora.optimizers.psilora_family.PSILoraOptimizer
+  _partial_: True
+  lr: ${lr}
+  momentum: ${momentum}
+  prox_reg: ${psilora_update_prox_reg}
+  prox_reg_momentum: ${psilora_momentum_prox_reg}
+  min_momentum_prox_reg: ${psilora_min_momentum_prox_reg}
+  lookahead_iters: ${psilora_iters}
+  momentum_rank_multiplier: ${psilora_momentum_rank_multiplier}
+  scale_prox_reg_with_lr: ${psilora_scale_prox_reg_with_lr}

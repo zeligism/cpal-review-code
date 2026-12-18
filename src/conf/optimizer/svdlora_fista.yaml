@@ -1,0 +1,9 @@
+name: svdlora_fista
+
+optimizer:
+  _target_: src.psilora.svdlora_optimizers.SVDLoRAFISTA
+  _partial_: True
+  lr: ${lr}
+  momentum: ${momentum}
+  prox_reg: ${psilora_update_prox_reg}
+  lookahead_iters: ${psilora_iters}

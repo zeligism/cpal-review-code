@@ -1,0 +1,28 @@
+name: scaled_psilora_async
+optimizer:
+  _target_: src.psilora.optimizers.async_family.ScaledPSILoraAsyncOptimizer
+  _partial_: True
+  lr: ${lr}
+  prox_reg: ${psilora_prox_reg}
+  update_prox_reg: ${psilora_update_prox_reg}
+  momentum_prox_reg: ${psilora_momentum_prox_reg}
+  metric_prox_reg: ${psilora_metric_prox_reg}
+  min_metric_prox_reg: ${psilora_min_metric_prox_reg}
+  min_momentum_prox_reg: ${psilora_min_momentum_prox_reg}
+  min_update_prox_reg: ${psilora_min_update_prox_reg}
+  lookahead_iters: ${psilora_iters}
+
+  damping: ${psilora_damping}
+  betas: ${psilora_betas}
+  kfac_metric: true
+  metric_power: 0.5
+  metric_type: ${psilora_metric_type}
+  loss_reduction: ${oc.select:task.loss_fn.reduction,mean}
+  momentum_rank_multiplier: ${psilora_momentum_rank_multiplier}
+  metric_rank_multiplier: ${psilora_metric_rank_multiplier}
+  scale_prox_reg_with_lr: ${psilora_scale_prox_reg_with_lr}
+  scaled_momentum_mode: ${scaled_psilora_momentum_mode}
+  precondition_frequency: ${psilora_precondition_frequency}
+  start_preconditioning_step: ${psilora_start_preconditioning_step}
+  metric_comm_mode: ${psilora_metric_comm_mode}
+  no_lora_autograd_grads: ${psilora_async_no_lora_autograd_grads}

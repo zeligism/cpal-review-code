@@ -1,0 +1,111 @@
+defaults:
+  - task: linear
+  - method: full
+  - optimizer: sgd
+  - _self_
+
+# ----- Meta Config ----- #
+data_dir: ${oc.env:DATA_DIR,.}/data
+output_dir: ${oc.env:OUTPUT_DIR,.}/output
+
+experiment: test_${task.name}
+identifier: identifier
+
+continue_training: false
+save_model_every_epoch: true
+metrics_filename: metrics.json
+model_filename: model.pth
+
+hydra:
+  run:
+    dir: ${output_dir}/${experiment}/${hydra.job.override_dirname}
+  sweep:
+    dir: ${output_dir}/${experiment}
+    subdir: ${hydra.job.override_dirname}
+  sweeper:
+    params: ???  # should be overriden from command line (e.g., hydra/sweeper=some_sweeper)
+
+
+# ----- Experiment Config ----- #
+
+seed: 0
+
+num_epochs: ${task.default_hyperparams.num_epochs}
+num_workers: ${task.default_hyperparams.num_workers}
+batch_size: ${task.default_hyperparams.batch_size}
+test_batch_size: ${task.default_hyperparams.test_batch_size}
+
+lr: ${task.default_hyperparams.lr}
+momentum: ${task.default_hyperparams.momentum}
+weight_decay: 0.0
+lora_rank: ${task.default_hyperparams.lora_rank}
+target_metric: ${task.default_hyperparams.target_metric}
+
+adamw_betas: [0.9, 0.999]
+adamw_weight_decay: 1e-4
+
+psilora_iters: 1
+psilora_prox_reg: 1e-3
+psilora_update_prox_reg: ${psilora_prox_reg}
+psilora_momentum_prox_reg: ${psilora_prox_reg}
+psilora_metric_prox_reg: ${psilora_prox_reg}
+psilora_min_metric_prox_reg: 1e-8
+psilora_min_momentum_prox_reg: 0.0
+psilora_min_update_prox_reg: 1e-5
+psilora_damping: 0.1
+psilora_betas: [0.9, 0.999]
+psilora_metric_type: diagonal
+psilora_lowrank_diag_scale: 1.0
+psilora_lowrank_power_mode: additive
+psilora_rank_multiplier: 1
+psilora_momentum_rank_multiplier: ${psilora_rank_multiplier}
+psilora_metric_rank_multiplier: ${psilora_rank_multiplier}
+psilora_scale_prox_reg_with_lr: true
+psilora_async_no_lora_autograd_grads: true
+scaled_psilora_momentum_mode: normal
+psilora_precondition_frequency: 1
+psilora_start_preconditioning_step: -1
+psilora_metric_comm_mode: auto
+psilora_compile_projection: false
+lora_pro_eps: 1e-8
+svdlora_projection_backend: full
+svdlora_singular_value_power: 0.5
+svdlora_randomized_oversample: 8
+svdlora_randomized_niter: 2
+svdlora_lanczos_maxiter: 20
+svdlora_lanczos_tol: 1e-5
+svdlora_projection_fallback_to_full: true
+
+profile:
+  enabled: false
+  output_file: null
+  csv_output_file: null
+  warmup_steps: 0
+  trace_steps: 0
+  trace_dir: null
+
+device:
+  _target_: src.utils.init_device
+
+linear_module: ${method.linear_module}
+
+trainer:
+  _target_: src.basic_trainer.BasicTrainer
+  model: ${task.model}
+  train_loader: ${task.train_dataloader}
+  train_criterion: ${task.loss_fn}
+  test_loader: ${task.test_dataloader}
+  test_criterion: ${task.loss_fn}
+  optimizer: ${optimizer.optimizer}
+  device: ${device}
+  metric_fns: ${task.metric_fns}
+  grad_accumulation_steps: 1
+  profile: ${profile}
+  metrics_filename: ${metrics_filename}
+  model_filename: ${model_filename}
+  # lr_scheduler:
+  #   _partial_: true
+  #   _target_: torch.optim.lr_scheduler.LinearLR
+  #   start_factor: 1.0
+  #   end_factor: 0.1
+  #   total_iters: ${num_epochs}

@@ -1,0 +1,31 @@
+# python -m src.run task=linear method=lora optimizer=scaled_psilora num_epochs=300 lr=0.5 psilora_iters=16 psilora_betas="[0.75, 0.9]" psilora_damping=1
+name: scaled_psilora
+optimizer:
+  _target_: src.psilora.optimizers.scaled.ScaledPSILoraOptimizer
+  _partial_: True
+  lr: ${lr}
+  prox_reg: ${psilora_prox_reg}
+  update_prox_reg: ${psilora_update_prox_reg}
+  momentum_prox_reg: ${psilora_momentum_prox_reg}
+  metric_prox_reg: ${psilora_metric_prox_reg}
+  min_metric_prox_reg: ${psilora_min_metric_prox_reg}
+  min_momentum_prox_reg: ${psilora_min_momentum_prox_reg}
+  min_update_prox_reg: ${psilora_min_update_prox_reg}
+  lookahead_iters: ${psilora_iters}
+
+  damping: ${psilora_damping}
+  betas: ${psilora_betas}
+  kfac_metric: true
+  metric_power: 0.5
+  metric_type: ${psilora_metric_type}  # dense, diagonal, or lowrank
+  lowrank_diag_scale: ${psilora_lowrank_diag_scale}
+  lowrank_power_mode: ${psilora_lowrank_power_mode}
+  loss_reduction: ${oc.select:task.loss_fn.reduction,mean}
+  momentum_rank_multiplier: ${psilora_momentum_rank_multiplier}
+  metric_rank_multiplier: ${psilora_metric_rank_multiplier}
+  scale_prox_reg_with_lr: ${psilora_scale_prox_reg_with_lr}
+  scaled_momentum_mode: ${scaled_psilora_momentum_mode}
+  precondition_frequency: ${psilora_precondition_frequency}
+  start_preconditioning_step: ${psilora_start_preconditioning_step}
+  metric_comm_mode: ${psilora_metric_comm_mode}
+  compile_projection: ${psilora_compile_projection}

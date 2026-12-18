@@ -1,0 +1,12 @@
+name: svdlora
+linear_module:
+  _target_: src.models.SVDLoRALinear
+  _partial_: true
+  rank: ${lora_rank}
+  projection_backend: ${svdlora_projection_backend}
+  singular_value_power: ${svdlora_singular_value_power}
+  randomized_oversample: ${svdlora_randomized_oversample}
+  randomized_niter: ${svdlora_randomized_niter}
+  lanczos_maxiter: ${svdlora_lanczos_maxiter}
+  lanczos_tol: ${svdlora_lanczos_tol}
+  projection_fallback_to_full: ${svdlora_projection_fallback_to_full}
